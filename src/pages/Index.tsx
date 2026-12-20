@@ -12,11 +12,10 @@ import {
   links,
   marquee,
   nav,
-  serviceTree,
+  services,
   skills,
-  steps,
   whatsappAbout,
-  type ServiceBranch,
+  type Service,
 } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -28,10 +27,10 @@ const outlineButton =
   "inline-flex items-center justify-center gap-2.5 rounded-full border border-[#3A3A45] px-7 py-4 font-semibold text-paper transition-colors duration-200 hover:border-lime hover:text-lime";
 const cardBase = "rounded-card border border-line bg-surface";
 
-const branchTones: Record<ServiceBranch["tone"], { head: string; price: string }> = {
-  lime: { head: "bg-lime", price: "text-lime" },
-  marigold: { head: "bg-marigold", price: "text-marigold" },
-  paper: { head: "bg-paper", price: "text-paper" },
+const serviceTones: Record<Service["tone"], string> = {
+  lime: "bg-lime",
+  marigold: "bg-marigold",
+  paper: "bg-paper",
 };
 
 const WhatsAppDot = () => (
@@ -155,60 +154,37 @@ const OfficeCard = ({ project, onOpen }: { project: Project; onOpen: () => void 
 );
 
 const ServiceTree = () => (
-  <div className="mt-12">
+  <div className="mt-10">
     <p className="mx-auto w-fit rounded-2xl border border-lime bg-ink px-6 py-4 text-center font-display text-xl font-bold sm:text-2xl">
       What do you need solved?
     </p>
     <div aria-hidden="true" className="mx-auto h-8 w-0.5 bg-[#3A3A45]" />
-    <ul className="tree-branches grid gap-10 lg:grid-cols-3 lg:gap-6">
-      {serviceTree.map((branch) => {
-        const tone = branchTones[branch.tone];
-        return (
-          <li key={branch.name} className="relative lg:pt-8">
-            <div className={cn("rounded-2xl px-5 py-4 text-ink", tone.head)}>
-              <h3 className="font-display text-2xl font-bold leading-tight">{branch.name}</h3>
-              <p className="mt-0.5 text-sm">{branch.summary}</p>
+    <ul className="tree-branches grid gap-[18px] lg:grid-cols-3 lg:gap-6">
+      {services.map((service) => (
+        <li key={service.name} className="relative flex lg:pt-8">
+          <div className={cn(cardBase, "flex flex-1 flex-col overflow-hidden")}>
+            <div className={cn("px-6 py-5 text-ink", serviceTones[service.tone])}>
+              <h3 className="font-display text-[26px] font-bold leading-tight">{service.name}</h3>
+              <p className="mt-1">{service.summary}</p>
             </div>
-            <ol className="tree-leaves ml-5">
-              {branch.services.map((service) => (
-                <li key={service.title} className="relative pl-6 pt-4">
-                  <a
-                    href={whatsappAbout(service.title)}
-                    {...external}
-                    className={cn(
-                      cardBase,
-                      "group block p-5 transition-colors duration-200 hover:border-lime/60",
-                    )}
-                  >
-                    <h4 className="font-display text-lg font-bold leading-tight">
-                      {service.title}
-                    </h4>
-                    <p className="mt-3 leading-snug text-paper">“{service.problem}”</p>
-                    <p className="mt-2 text-[15px] leading-snug text-muted-foreground">
-                      {service.solution}
-                    </p>
-                    <p
-                      className={cn(
-                        "mt-4 flex items-center justify-between gap-3 font-mono text-sm font-semibold",
-                        tone.price,
-                      )}
-                    >
-                      {service.price}
-                      <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      <span className="sr-only">Ask on WhatsApp</span>
-                    </p>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </li>
-        );
-      })}
+            <div className="flex flex-1 flex-col p-6">
+              <p className="font-display text-[34px] font-bold leading-tight">
+                {service.inr}
+              </p>
+              <p className="mb-7 mt-1.5 font-mono text-muted-foreground">{service.usd}</p>
+              <a
+                href={whatsappAbout(service.ask)}
+                {...external}
+                aria-label={`WhatsApp me for details about ${service.name.toLowerCase()}`}
+                className="mt-auto flex items-center justify-center rounded-full bg-[#25D366] px-5 py-[18px] text-center text-lg font-bold text-ink transition-transform duration-200 hover:-translate-y-0.5"
+              >
+                WhatsApp me for details
+              </a>
+            </div>
+          </div>
+        </li>
+      ))}
     </ul>
-    <p className="mt-8 text-muted-foreground">
-      Each branch runs from the biggest job to the smallest. Prices are starting points, and
-      yours depends on the work. Tap any job to ask me about it on WhatsApp.
-    </p>
   </div>
 );
 
@@ -358,20 +334,9 @@ const Index = () => {
         </div>
 
         <section id="services" className="shell section">
-          <SectionHeading accent="problem?" note="start from the problem, not the technology">
+          <SectionHeading accent="problem?" note="tell me what you need, and I'll tell you the exact price">
             What's the
           </SectionHeading>
-          <ol className="mt-9 grid gap-6 sm:grid-cols-3">
-            {steps.map((step, index) => (
-              <li key={step.title} className="border-t border-line pt-5">
-                <p className="font-display text-xl font-bold">
-                  <span className="mr-2 text-lime">{index + 1}.</span>
-                  {step.title}
-                </p>
-                <p className="mt-1.5 text-muted-foreground">{step.text}</p>
-              </li>
-            ))}
-          </ol>
           <ServiceTree />
         </section>
 
@@ -516,7 +481,7 @@ const Index = () => {
       <a
         href={links.whatsapp}
         {...external}
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-ink shadow-[0_12px_32px_rgba(0,0,0,.5)] lg:hidden"
+        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full border-2 border-[#25D366] bg-ink px-5 py-3 text-sm font-semibold text-paper shadow-[0_12px_32px_rgba(0,0,0,.5)] lg:hidden"
       >
         WhatsApp me
       </a>

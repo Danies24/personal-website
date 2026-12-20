@@ -78,33 +78,8 @@
   }
 }
 
-/* Service tree connectors: a bar joins the branches on desktop, a trunk joins the jobs. */
+/* Service tree connectors: on desktop, a bar joins the three branches. */
 @layer components {
-  .tree-leaves > li::before,
-  .tree-leaves > li::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    background: #3a3a45;
-  }
-
-  .tree-leaves > li::before {
-    top: 0;
-    bottom: 0;
-    width: 2px;
-  }
-
-  .tree-leaves > li:last-child::before {
-    bottom: auto;
-    height: 3rem;
-  }
-
-  .tree-leaves > li::after {
-    top: 3rem;
-    width: 1.5rem;
-    height: 2px;
-  }
-
   @media (min-width: 1024px) {
     .tree-branches > li::before,
     .tree-branches > li::after {

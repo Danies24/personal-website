@@ -27,119 +27,44 @@ export const marquee = [
 ];
 
 export interface Service {
-  title: string;
-  /** What the customer would say when they get in touch. */
-  problem: string;
-  solution: string;
-  price: string;
-}
-
-export interface ServiceBranch {
   name: string;
   summary: string;
+  inr: string;
+  usd: string;
+  /** Finishes the WhatsApp message "Hi Danies, I need ...". */
+  ask: string;
   tone: "lime" | "marigold" | "paper";
-  /** Ordered from the biggest job to the smallest. */
-  services: Service[];
 }
 
-export const serviceTree: ServiceBranch[] = [
+export const services: Service[] = [
   {
     name: "Apps",
-    summary: "Android & iOS, one codebase",
+    summary: "Android & iOS apps",
+    inr: "₹35k – ₹2 lakh",
+    usd: "$450 – $2,500",
+    ask: "an app",
     tone: "lime",
-    services: [
-      {
-        title: "Full app development",
-        problem: "I have an idea, but no app and no tech team.",
-        solution: "I take it from first sketch to the Play Store and App Store.",
-        price: "from $900 · ₹75k",
-      },
-      {
-        title: "App front end",
-        problem: "My backend is ready. I need the app on top of it.",
-        solution: "I build the screens, connect your APIs and test on real phones.",
-        price: "from $450 · ₹35k",
-      },
-      {
-        title: "One app module",
-        problem: "My app works, but it's missing a feature.",
-        solution: "I add just that part: login, payments, notifications or NFC.",
-        price: "from $150 · ₹12k",
-      },
-      {
-        title: "App support",
-        problem: "My app is built. Nobody is looking after it.",
-        solution: "I handle the fixes, updates and store releases each month.",
-        price: "from $80/mo · ₹6k/mo",
-      },
-    ],
   },
   {
     name: "Websites",
     summary: "Business sites & online stores",
+    inr: "₹15k – ₹80k",
+    usd: "$200 – $1,000",
+    ask: "a website",
     tone: "marigold",
-    services: [
-      {
-        title: "Online store, start to finish",
-        problem: "I sell on calls and chats. I want customers to order online.",
-        solution: "I build the catalogue, cart, checkout and order tracking.",
-        price: "from $450 · ₹35k",
-      },
-      {
-        title: "Full business website",
-        problem: "People search for my business and find nothing.",
-        solution: "I design, build and launch a fast site on your own domain.",
-        price: "from $200 · ₹15k",
-      },
-      {
-        title: "One website module",
-        problem: "My site is fine. I only need one more thing on it.",
-        solution: "I add it without a rebuild: booking, payments or an admin page.",
-        price: "from $100 · ₹8k",
-      },
-      {
-        title: "Website support",
-        problem: "My website is already developed. I only want support.",
-        solution: "I keep it updated, backed up and working each month.",
-        price: "from $40/mo · ₹3k/mo",
-      },
-    ],
   },
   {
     name: "Quick help",
-    summary: "Small jobs, no big project",
+    summary: "Bug fixes, UI → code & small features",
+    inr: "₹1.5k – ₹12k",
+    usd: "$25 – $150",
+    ask: "quick help with something",
     tone: "paper",
-    services: [
-      {
-        title: "5 hours of work",
-        problem: "I have a short list of things that never get done.",
-        solution: "You pick the priorities, I work through them in order.",
-        price: "$70 · ₹5k",
-      },
-      {
-        title: "UI → code",
-        problem: "I have a Figma design. I need it as a real page.",
-        solution: "I turn it into clean, responsive React or React Native.",
-        price: "from $50/page · ₹4k",
-      },
-      {
-        title: "One bug fix",
-        problem: "Something broke and I can't find out why.",
-        solution: "I find the cause, fix it and tell you what happened.",
-        price: "from $25 · ₹1.5k",
-      },
-    ],
   },
 ];
 
-export const whatsappAbout = (service: string) =>
-  `${links.whatsapp}?text=${encodeURIComponent(`Hi Danies, I need help with: ${service}`)}`;
-
-export const steps = [
-  { title: "Tell me the problem", text: "In your own words. No technical brief needed." },
-  { title: "Get the right-size fix", text: "I suggest the smallest job that solves it, with a price." },
-  { title: "See it working", text: "You check it as I build, and we launch when you're happy." },
-];
+export const whatsappAbout = (ask: string) =>
+  `${links.whatsapp}?text=${encodeURIComponent(`Hi Danies, I need ${ask}.`)}`;
 
 export const skills: Record<string, string[]> = {
   "Mobile development": [
