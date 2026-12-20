@@ -54,6 +54,7 @@ export const projects: Project[] = [
     description:
       "Online storefront for Sivakasi crackers that brings several shops into one catalogue. Customers browse by shop or category, build a cart and send an order enquiry, with light and dark themes and an admin panel for products and orders.",
     tech: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Vercel"],
+    demo: "https://kolagalam.vercel.app",
     image: "/projects/kolagalam/cover.webp",
     screens: screens("kolagalam", [
       "Home",
