@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, Phone as PhoneIcon, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -434,14 +434,18 @@ const Index = () => {
           <div className="reveal rounded-[28px] border border-line bg-[#121218] p-7 sm:p-10">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
               <h2 className="font-display text-[clamp(2.25rem,4vw,2.75rem)] font-bold leading-tight tracking-[-0.025em]">
-                Tell me the problem. <span className="text-lime">Let's solve it.</span>
+                Tell me the problem.{" "}
+                <span className="text-lime lg:block">Let's solve it.</span>
               </h2>
-              <div className="flex flex-col gap-3.5 sm:flex-row">
+              <div className="flex flex-col gap-3.5 whitespace-nowrap sm:flex-row">
                 <a href={links.email} className={primaryButton}>
                   Start a project
                 </a>
                 <a href={links.whatsapp} {...external} className={outlineButton}>
                   <WhatsAppDot /> WhatsApp
+                </a>
+                <a href={links.instagram} {...external} className={outlineButton}>
+                  <Instagram className="h-5 w-5" /> Instagram
                 </a>
               </div>
             </div>
@@ -449,6 +453,20 @@ const Index = () => {
               <li>
                 <a href={links.email} className="inline-flex items-center gap-2 py-2 hover:text-lime">
                   <Mail className="h-4 w-4" /> daniesm.work@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href={links.phone} className="inline-flex items-center gap-2 py-2 hover:text-lime">
+                  <PhoneIcon className="h-4 w-4" /> +91 82483 65737
+                </a>
+              </li>
+              <li>
+                <a
+                  href={links.instagram}
+                  {...external}
+                  className="inline-flex items-center gap-2 py-2 hover:text-lime"
+                >
+                  <Instagram className="h-4 w-4" /> danies_sdm
                 </a>
               </li>
               <li>

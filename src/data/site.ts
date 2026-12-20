@@ -2,7 +2,9 @@ export const links = {
   email: "mailto:daniesm.work@gmail.com",
   github: "https://github.com/Danies24",
   linkedin: "https://www.linkedin.com/in/danies-sdm/",
+  instagram: "https://www.instagram.com/danies_sdm/",
   whatsapp: "https://wa.me/918248365737",
+  phone: "tel:+918248365737",
   resume: "/Resume.pdf",
 };
 
