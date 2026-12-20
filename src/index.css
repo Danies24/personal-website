@@ -1,302 +1,181 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
-
+/* Neon Editorial design tokens (HSL, used by the shadcn components too). */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
+    --background: 240 15% 5%; /* ink */
+    --foreground: 42 31% 94%; /* paper */
+    --card: 240 14% 10%;
+    --card-foreground: 42 31% 94%;
+    --popover: 240 14% 10%;
+    --popover-foreground: 42 31% 94%;
+    --primary: 78 100% 62%; /* lime */
+    --primary-foreground: 240 15% 5%;
+    --secondary: 240 11% 17%;
+    --secondary-foreground: 42 31% 94%;
+    --muted: 240 11% 17%;
+    --muted-foreground: 260 5% 61%;
+    --accent: 240 11% 17%;
+    --accent-foreground: 42 31% 94%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
+    --destructive-foreground: 42 31% 94%;
+    --border: 240 11% 17%;
+    --input: 240 11% 17%;
+    --ring: 78 100% 62%;
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 240 14% 10%;
+    --sidebar-foreground: 42 31% 94%;
+    --sidebar-primary: 78 100% 62%;
+    --sidebar-primary-foreground: 240 15% 5%;
+    --sidebar-accent: 240 11% 17%;
+    --sidebar-accent-foreground: 42 31% 94%;
+    --sidebar-border: 240 11% 17%;
+    --sidebar-ring: 78 100% 62%;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
 
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
   }
 }
 
-/* Custom Portfolio Animations */
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1376px] px-5 sm:px-8;
+  }
+
+  .section {
+    @apply pt-20 lg:pt-28;
+  }
+
+  .page-glow {
+    background-image: radial-gradient(600px 400px at 85% 480px, rgb(198 255 61 / 0.1), transparent 70%),
+      radial-gradient(500px 400px at 5% 1100px, rgb(255 159 28 / 0.07), transparent 70%);
+  }
+
+  /* Pulli kolam: a dot grid with looping lines, kept faint in the card corner. */
+  .kolam {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' fill='none' stroke='%23FF9F1C' stroke-width='2' opacity='.22'%3E%3Cg id='a'%3E%3Cpath d='M100 20c30 30 30 50 0 80-30-30-30-50 0-80Z'/%3E%3Cpath d='M180 100c-30 30-50 30-80 0 30-30 50-30 80 0Z'/%3E%3Cpath d='M100 180c-30-30-30-50 0-80 30 30 30 50 0 80Z'/%3E%3Cpath d='M20 100c30-30 50-30 80 0-30 30-50 30-80 0Z'/%3E%3Ccircle cx='100' cy='100' r='56'/%3E%3C/g%3E%3Cg fill='%23FF9F1C' stroke='none'%3E%3Ccircle cx='100' cy='62' r='3'/%3E%3Ccircle cx='138' cy='100' r='3'/%3E%3Ccircle cx='100' cy='138' r='3'/%3E%3Ccircle cx='62' cy='100' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    background-position: right -40px bottom -50px;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Service tree connectors: a bar joins the branches on desktop, a trunk joins the jobs. */
+@layer components {
+  .tree-leaves > li::before,
+  .tree-leaves > li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    background: #3a3a45;
+  }
+
+  .tree-leaves > li::before {
+    top: 0;
+    bottom: 0;
+    width: 2px;
+  }
+
+  .tree-leaves > li:last-child::before {
+    bottom: auto;
+    height: 3rem;
+  }
+
+  .tree-leaves > li::after {
+    top: 3rem;
+    width: 1.5rem;
+    height: 2px;
+  }
+
+  @media (min-width: 1024px) {
+    .tree-branches > li::before,
+    .tree-branches > li::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      background: #3a3a45;
+    }
+
+    .tree-branches > li::before {
+      left: calc(50% - 1px);
+      width: 2px;
+      height: 2rem;
+    }
+
+    .tree-branches > li::after {
+      left: -0.75rem;
+      right: -0.75rem;
+      height: 2px;
+    }
+
+    .tree-branches > li:first-child::after {
+      left: calc(50% - 1px);
+    }
+
+    .tree-branches > li:last-child::after {
+      right: calc(50% - 1px);
+    }
+  }
+}
+
 @layer utilities {
-  @keyframes fade-in {
-    0% {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes slide-up {
-    0% {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes bounce-in {
-    0% {
-      opacity: 0;
-      transform: scale(0.3);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.05);
-    }
-    70% {
-      transform: scale(0.9);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  @keyframes glow {
-    0%, 100% {
-      box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
-    }
-    50% {
-      box-shadow: 0 0 30px rgba(34, 197, 94, 0.6);
-    }
+  .marquee {
+    animation: marquee 32s linear infinite;
   }
 
   .animate-fade-in {
-    animation: fade-in 0.8s ease-out forwards;
-    opacity: 0;
+    animation: fade-in 0.4s ease-out both;
   }
 
-  .animate-slide-up {
-    animation: slide-up 0.6s ease-out forwards;
-    opacity: 0;
-  }
-
-  .animate-bounce-in {
-    animation: bounce-in 0.8s ease-out forwards;
-    opacity: 0;
-  }
-
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite;
-  }
-
-  /* Scroll-based animations */
-  .scroll-animate {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease-out;
-  }
-
-  .scroll-animate.animate {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Smooth scrolling */
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Custom gradient backgrounds */
-  .bg-hero-gradient {
-    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-  }
-
-  .bg-section-gradient {
-    background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
-  }
-
-  /* Custom shadows */
-  .shadow-custom {
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-  }
-
-  .shadow-custom-hover {
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-  }
-
-  /* Hover effects */
-  .hover-lift {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-  }
-
-  /* Text gradients */
-  .text-gradient {
-    background: linear-gradient(135deg, #22c55e, #16a34a);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Loading animation for images */
-  .image-loading {
-    background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
-    background-size: 200% 100%;
-    animation: loading 1.5s infinite;
-  }
-
-  @keyframes loading {
-    0% {
-      background-position: 200% 0;
-    }
-    100% {
-      background-position: -200% 0;
+  /* Scroll reveal, only where the browser supports it; elsewhere content is simply visible. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fade-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
     }
   }
+}
 
-  /* Button hover effects */
-  .btn-primary {
-    @apply bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1;
-  }
-
-  .btn-secondary {
-    @apply border-2 border-green-600 text-green-600 hover:bg-green-600 hover:text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:-translate-y-1;
-  }
-
-  /* Card hover effects */
-  .card-hover {
-    @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-2;
-  }
-
-  /* Nav link effects */
-  .nav-link {
-    @apply relative text-gray-700 hover:text-green-600 transition-colors duration-300;
-  }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -4px;
-    left: 50%;
-    background-color: #22c55e;
-    transition: all 0.3s ease;
+@keyframes marquee {
+  to {
     transform: translateX(-50%);
   }
+}
 
-  .nav-link:hover::after {
-    width: 100%;
-  }
-
-  /* Responsive text sizes */
-  .text-responsive-xl {
-    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl;
-  }
-
-  .text-responsive-lg {
-    @apply text-xl sm:text-2xl md:text-3xl;
-  }
-
-  .text-responsive-md {
-    @apply text-lg sm:text-xl md:text-2xl;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
   }
 }
 
-/* Mobile-first responsive design improvements */
-@media (max-width: 640px) {
-  .mobile-padding {
-    @apply px-4 py-8;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  
-  .mobile-text-center {
-    @apply text-center;
-  }
-}
 
-/* Dark mode support preparation */
-@media (prefers-color-scheme: dark) {
-  .dark-mode-ready {
-    @apply bg-gray-900 text-white;
-  }
-}
-
-/* Print styles */
-@media print {
-  .no-print {
-    display: none !important;
+  .marquee,
+  .reveal,
+  .animate-fade-in {
+    animation: none;
   }
 }

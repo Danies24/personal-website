@@ -18,7 +18,21 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				display: ['"Space Grotesk"', 'sans-serif'],
+				sans: ['Inter', 'sans-serif'],
+				serif: ['Fraunces', 'serif'],
+				mono: ['"JetBrains Mono"', 'monospace'],
+				tamil: ['"Noto Sans Tamil"', 'sans-serif']
+			},
 			colors: {
+				ink: '#0B0B0F',
+				surface: '#16161D',
+				line: '#26262F',
+				paper: '#F4F1EA',
+				lime: '#C6FF3D',
+				marigold: '#FF9F1C',
+				kanji: '#FF3D8B',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
@@ -64,6 +78,7 @@ export default {
 				}
 			},
 			borderRadius: {
+				card: '1.5rem',
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
 				sm: 'calc(var(--radius) - 4px)'

@@ -1,518 +1,556 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X } from "lucide-react";
 import {
-  Github,
-  Linkedin,
-  Mail,
-  ExternalLink,
-  Download,
-  Play,
-  MapPin,
-  Calendar,
-  Code,
-  Database,
-  Smartphone,
-  Globe,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { projects, type Project } from "@/data/projects";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+  links,
+  marquee,
+  nav,
+  serviceTree,
+  skills,
+  steps,
+  whatsappAbout,
+  type ServiceBranch,
+} from "@/data/site";
+import { cn } from "@/lib/utils";
+
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+const primaryButton =
+  "inline-flex items-center justify-center gap-2 rounded-full bg-lime px-7 py-4 font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5";
+const outlineButton =
+  "inline-flex items-center justify-center gap-2.5 rounded-full border border-[#3A3A45] px-7 py-4 font-semibold text-paper transition-colors duration-200 hover:border-lime hover:text-lime";
+const cardBase = "rounded-card border border-line bg-surface";
+
+const branchTones: Record<ServiceBranch["tone"], { head: string; price: string }> = {
+  lime: { head: "bg-lime", price: "text-lime" },
+  marigold: { head: "bg-marigold", price: "text-marigold" },
+  paper: { head: "bg-paper", price: "text-paper" },
+};
+
+const WhatsAppDot = () => (
+  <span aria-hidden="true" className="h-5 w-5 shrink-0 rounded-full bg-[#25D366]" />
+);
+
+const Tag = ({ children }: { children: ReactNode }) => (
+  <li className="rounded-full border border-[#33333D] px-3 py-1.5 font-mono text-xs text-[#C9C5CE]">
+    {children}
+  </li>
+);
+
+const SectionHeading = ({
+  children,
+  accent,
+  note,
+}: {
+  children: ReactNode;
+  accent: string;
+  note: string;
+}) => (
+  <div>
+    <h2 className="font-display text-[clamp(2.5rem,5vw,3.75rem)] font-bold leading-none tracking-[-0.035em]">
+      {children}{" "}
+      <em className="font-serif font-normal text-marigold">{accent}</em>
+    </h2>
+    <p className="mt-4 font-mono text-sm text-muted-foreground">{`// ${note}`}</p>
+  </div>
+);
+
+const Phone = ({ src, alt, className }: { src: string; alt: string; className: string }) => (
+  <div
+    className={cn(
+      "absolute aspect-[9/18.5] w-[52%] max-w-[260px] overflow-hidden rounded-[2rem] border-[7px] border-[#2A2A33] bg-ink shadow-[0_40px_80px_rgba(0,0,0,.6)] sm:rounded-[2.5rem]",
+      className,
+    )}
+  >
+    <img src={src} alt={alt} className="h-full w-full object-cover object-top" />
+  </div>
+);
+
+const ProjectActions = ({ project, onOpen }: { project: Project; onOpen: () => void }) => (
+  <div className="mt-auto flex flex-wrap gap-3">
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`View ${project.title} screens`}
+      className={cn(
+        project.kind === "client" ? primaryButton : outlineButton,
+        "px-5 py-3 text-sm",
+      )}
+    >
+      View screens
+    </button>
+    {project.demo && (
+      <a href={project.demo} {...external} className={cn(outlineButton, "px-5 py-3 text-sm")}>
+        {project.demoLabel ?? "Visit site"}
+        <ArrowUpRight className="h-4 w-4" />
+      </a>
+    )}
+  </div>
+);
+
+const ClientCard = ({
+  project,
+  flip,
+  onOpen,
+}: {
+  project: Project;
+  flip: boolean;
+  onOpen: () => void;
+}) => (
+  <article
+    className={cn(
+      cardBase,
+      "reveal group overflow-hidden transition-colors duration-300 hover:border-lime/60 lg:grid lg:grid-cols-[1.25fr_1fr]",
+      flip && "lg:grid-cols-[1fr_1.25fr]",
+    )}
+  >
+    <div className={cn("overflow-hidden", flip && "lg:order-2")}>
+      <img
+        src={project.image}
+        alt={`${project.title} app screens`}
+        loading="lazy"
+        className="aspect-[8/5] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+    </div>
+    <div className="flex flex-col p-6 sm:p-9">
+      <p className="font-mono text-xs text-lime">recent client</p>
+      <h3 className="mt-2 font-display text-3xl font-bold sm:text-[40px] sm:leading-tight">
+        {project.title}
+      </h3>
+      <p className="mt-4 text-lg font-medium leading-snug">{project.problem}</p>
+      <p className="mt-3 leading-relaxed text-muted-foreground">{project.description}</p>
+      <ul className="mb-7 mt-5 flex flex-wrap gap-2">
+        {project.tech.map((tech) => (
+          <Tag key={tech}>{tech}</Tag>
+        ))}
+      </ul>
+      <ProjectActions project={project} onOpen={onOpen} />
+    </div>
+  </article>
+);
+
+const OfficeCard = ({ project, onOpen }: { project: Project; onOpen: () => void }) => (
+  <article className={cn(cardBase, "reveal flex flex-col overflow-hidden")}>
+    <img
+      src={project.image}
+      alt={`${project.title} app screens`}
+      loading="lazy"
+      className="aspect-[2/1] w-full object-cover object-top opacity-80"
+    />
+    <div className="flex flex-1 flex-col p-6">
+      <h4 className="font-display text-xl font-bold">{project.title}</h4>
+      <p className="mb-6 mt-2 text-[15px] leading-relaxed text-muted-foreground">
+        {project.description}
+      </p>
+      <ProjectActions project={project} onOpen={onOpen} />
+    </div>
+  </article>
+);
+
+const ServiceTree = () => (
+  <div className="mt-12">
+    <p className="mx-auto w-fit rounded-2xl border border-lime bg-ink px-6 py-4 text-center font-display text-xl font-bold sm:text-2xl">
+      What do you need solved?
+    </p>
+    <div aria-hidden="true" className="mx-auto h-8 w-0.5 bg-[#3A3A45]" />
+    <ul className="tree-branches grid gap-10 lg:grid-cols-3 lg:gap-6">
+      {serviceTree.map((branch) => {
+        const tone = branchTones[branch.tone];
+        return (
+          <li key={branch.name} className="relative lg:pt-8">
+            <div className={cn("rounded-2xl px-5 py-4 text-ink", tone.head)}>
+              <h3 className="font-display text-2xl font-bold leading-tight">{branch.name}</h3>
+              <p className="mt-0.5 text-sm">{branch.summary}</p>
+            </div>
+            <ol className="tree-leaves ml-5">
+              {branch.services.map((service) => (
+                <li key={service.title} className="relative pl-6 pt-4">
+                  <a
+                    href={whatsappAbout(service.title)}
+                    {...external}
+                    className={cn(
+                      cardBase,
+                      "group block p-5 transition-colors duration-200 hover:border-lime/60",
+                    )}
+                  >
+                    <h4 className="font-display text-lg font-bold leading-tight">
+                      {service.title}
+                    </h4>
+                    <p className="mt-3 leading-snug text-paper">“{service.problem}”</p>
+                    <p className="mt-2 text-[15px] leading-snug text-muted-foreground">
+                      {service.solution}
+                    </p>
+                    <p
+                      className={cn(
+                        "mt-4 flex items-center justify-between gap-3 font-mono text-sm font-semibold",
+                        tone.price,
+                      )}
+                    >
+                      {service.price}
+                      <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      <span className="sr-only">Ask on WhatsApp</span>
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </li>
+        );
+      })}
+    </ul>
+    <p className="mt-8 text-muted-foreground">
+      Each branch runs from the biggest job to the smallest. Prices are starting points, and
+      yours depends on the work. Tap any job to ask me about it on WhatsApp.
+    </p>
+  </div>
+);
+
+const clientProjects = projects.filter((project) => project.kind === "client");
+const officeProjects = projects.filter((project) => project.kind === "office");
 
 const Index = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const projects = [
-    {
-      id: 1,
-      title: "ABFRL Brand Apps",
-      description:
-        "Developed and maintained brand-specific e-commerce mobile applications for Louis Philippe, Van Heusen, and Peter England (6 apps on Play Store and App Store). Managed app hosting, compliance, unit testing, and third-party SDK integrations.",
-      tech: ["React Native", "Redux", "Firebase", "Analytics SDKs", "Jest"],
-      github: "",
-      demo: "",
-      image:
-        "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=250&fit=crop",
-    },
-    {
-      id: 2,
-      title: "ABFRL Super App",
-      description:
-        "Leading development of unified multi-brand e-commerce platform integrating 7 brands into single React Native application. Designed scalable architecture with dynamic microsites, unified cart/checkout flows, and CodePush OTA updates.",
-      tech: [
-        "React Native",
-        "TypeScript",
-        "Redux Toolkit",
-        "CodePush",
-        "Justpay",
-      ],
-      github: "",
-      demo: "",
-      image:
-        "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=250&fit=crop",
-    },
-    {
-      id: 3,
-      title: "Herb Aurora",
-      description:
-        "Full-stack e-commerce platform for 100% natural Tamil herbal skincare products. Features OTP authentication, product catalog, cart management, Razorpay integration, order tracking, and mobile-first responsive design.",
-      tech: ["Next.js", "TypeScript", "Firebase", "Razorpay", "SCSS"],
-      github: "",
-      demo: "",
-      image: "/herbaurora.jpg",
-    },
-  ];
-
-  const skills = [
-    // Frontend
-    { name: "HTML", icon: "🌐", category: "Frontend" },
-    { name: "CSS", icon: "🎨", category: "Frontend" },
-    { name: "JavaScript", icon: "🟨", category: "Frontend" },
-    { name: "TypeScript", icon: "🔷", category: "Frontend" },
-    { name: "React.js", icon: "⚛️", category: "Frontend" },
-    { name: "Next.js", icon: "▲", category: "Frontend" },
-    { name: "SCSS", icon: "💅", category: "Frontend" },
-    { name: "Tailwind", icon: "🎯", category: "Frontend" },
-    { name: "Redux Toolkit", icon: "🔄", category: "Frontend" },
-    { name: "Zustand", icon: "🐻", category: "Frontend" },
-
-    // Mobile Development
-    { name: "React Native", icon: "📱", category: "Mobile Development" },
-    { name: "iOS Development", icon: "🍎", category: "Mobile Development" },
-    { name: "Android Development", icon: "🤖", category: "Mobile Development" },
-    {
-      name: "Mobile Application Development",
-      icon: "📲",
-      category: "Mobile Development",
-    },
-
-    // Backend & APIs
-    { name: "Node.js", icon: "🟢", category: "Backend & APIs" },
-    { name: "Express.js", icon: "🚀", category: "Backend & APIs" },
-    { name: "MongoDB", icon: "🍃", category: "Backend & APIs" },
-    { name: "Firebase", icon: "🔥", category: "Backend & APIs" },
-
-    // Analytics
-    { name: "CleverTap", icon: "📊", category: "Analytics" },
-    { name: "Adobe", icon: "🔴", category: "Analytics" },
-    { name: "Google Analytics", icon: "📈", category: "Analytics" },
-    { name: "AppsFlyer", icon: "✈️", category: "Analytics" },
-    { name: "Adjust", icon: "⚙️", category: "Analytics" },
-
-    // Tools & Others
-    { name: "Git", icon: "📝", category: "Tools & Others" },
-    { name: "GitHub", icon: "🐙", category: "Tools & Others" },
-    { name: "GitLab", icon: "🦊", category: "Tools & Others" },
-    { name: "Jest", icon: "🃏", category: "Tools & Others" },
-    { name: "Vite", icon: "⚡", category: "Tools & Others" },
-    { name: "VS Code", icon: "💻", category: "Tools & Others" },
-    { name: "Cursor", icon: "🖱️", category: "Tools & Others" },
-    { name: "Vercel", icon: "▲", category: "Tools & Others" },
-    { name: "Zira", icon: "🎫", category: "Tools & Others" },
-    { name: "Agile Development", icon: "🔄", category: "Tools & Others" },
-    { name: "API Integration", icon: "🔗", category: "Tools & Others" },
-  ];
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="text-2xl font-bold text-green-600">Danies SDM</div>
+    <div className="page-glow relative min-h-screen overflow-x-clip bg-ink text-paper">
+      <header className="sticky top-0 z-40 border-b border-transparent bg-ink/85 backdrop-blur-md">
+        <div className="shell flex items-center justify-between py-5">
+          <a href="#home" className="flex items-center gap-3 font-display text-lg font-bold">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-lime text-2xl text-ink">
+              D
+            </span>
+            Danies SDM
+          </a>
 
-            <div className="hidden md:flex space-x-8">
-              <a
-                href="#home"
-                className="text-gray-700 hover:text-green-600 transition-colors"
-              >
-                Home
+          <nav aria-label="Main" className="hidden gap-9 text-[15px] text-muted-foreground lg:flex">
+            {nav.map((item) => (
+              <a key={item.href} href={item.href} className="transition-colors hover:text-lime">
+                {item.label}
               </a>
-              <a
-                href="#about"
-                className="text-gray-700 hover:text-green-600 transition-colors"
-              >
-                About
-              </a>
-              <a
-                href="#projects"
-                className="text-gray-700 hover:text-green-600 transition-colors"
-              >
-                Projects
-              </a>
-              <a
-                href="#skills"
-                className="text-gray-700 hover:text-green-600 transition-colors"
-              >
-                Skills
-              </a>
-              <a
-                href="#contact"
-                className="text-gray-700 hover:text-green-600 transition-colors"
-              >
-                Contact
-              </a>
-            </div>
+            ))}
+          </nav>
 
-            <button
-              className="md:hidden p-2"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              <div className="w-6 h-6 flex flex-col justify-center">
-                <span
-                  className={`block h-0.5 w-6 bg-gray-600 transition-all ${
-                    isMenuOpen ? "rotate-45 translate-y-1" : ""
-                  }`}
-                ></span>
-                <span
-                  className={`block h-0.5 w-6 bg-gray-600 mt-1 transition-all ${
-                    isMenuOpen ? "opacity-0" : ""
-                  }`}
-                ></span>
-                <span
-                  className={`block h-0.5 w-6 bg-gray-600 mt-1 transition-all ${
-                    isMenuOpen ? "-rotate-45 -translate-y-1" : ""
-                  }`}
-                ></span>
-              </div>
-            </button>
-          </div>
+          <a
+            href="#contact"
+            className="hidden items-center gap-3 rounded-full border border-line px-5 py-2.5 text-sm transition-colors hover:border-lime lg:flex"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#3DFF8A] shadow-[0_0_0_5px_rgba(61,255,138,.18)]" />
+            Available for work
+          </a>
 
-          {isMenuOpen && (
-            <div className="md:hidden pb-4">
-              <div className="flex flex-col space-y-2">
-                <a
-                  href="#home"
-                  className="text-gray-700 hover:text-green-600 transition-colors py-2"
-                >
-                  Home
-                </a>
-                <a
-                  href="#about"
-                  className="text-gray-700 hover:text-green-600 transition-colors py-2"
-                >
-                  About
-                </a>
-                <a
-                  href="#projects"
-                  className="text-gray-700 hover:text-green-600 transition-colors py-2"
-                >
-                  Projects
-                </a>
-                <a
-                  href="#skills"
-                  className="text-gray-700 hover:text-green-600 transition-colors py-2"
-                >
-                  Skills
-                </a>
-                <a
-                  href="#contact"
-                  className="text-gray-700 hover:text-green-600 transition-colors py-2"
-                >
-                  Contact
-                </a>
-              </div>
-            </div>
-          )}
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-line lg:hidden"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-      </nav>
 
-      {/* Hero Section */}
-      <section id="home" className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center py-20">
-            <div className="mb-8">
-              <div className="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white text-4xl font-bold shadow-lg">
-                DS
-              </div>
-            </div>
+        {isMenuOpen && (
+          <nav
+            id="mobile-menu"
+            aria-label="Mobile"
+            className="shell flex flex-col border-t border-line pb-5 pt-3 lg:hidden"
+          >
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="py-3 font-display text-xl font-bold hover:text-lime"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        )}
+      </header>
 
-            <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-4 animate-fade-in">
-              Danies SDM
+      <main>
+        <section
+          id="home"
+          className="shell grid items-center gap-14 pb-16 pt-10 lg:grid-cols-[1.45fr_1fr] lg:gap-10 lg:pt-14"
+        >
+          <div className="animate-fade-in">
+            <p className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span lang="ta" className="font-tamil text-xl font-medium text-marigold">
+                வணக்கம் 👋
+              </span>
+              <span className="font-mono text-sm text-muted-foreground">~/chennai $ whoami</span>
+            </p>
+            <h1 className="font-display text-[clamp(3rem,14vw,7rem)] font-bold leading-[0.94] tracking-[-0.04em] lg:text-[clamp(5rem,8vw,7.25rem)]">
+              I build apps
+              <br />
+              people <span className="font-serif font-normal italic">actually</span>
+              <br />
+              <span className="text-lime">use.</span>
             </h1>
-
-            <h2
-              className="text-2xl md:text-3xl text-green-600 font-semibold mb-6 animate-fade-in"
-              style={{ animationDelay: "0.2s" }}
-            >
-              React Native | Full Stack javascript Engineer
-            </h2>
-
-            <p
-              className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto animate-fade-in"
-              style={{ animationDelay: "0.4s" }}
-            >
-              I build smooth, high-performance mobile apps with React Native,
-              combining 4+ years of experience with cutting-edge technologies to
-              deliver exceptional user experiences.
+            <p className="mb-9 mt-8 max-w-xl text-lg leading-relaxed text-[#C9C5CE] sm:text-xl">
+              I'm Danies, an app and web developer from Chennai. Tell me the problem, from one bug
+              to a whole new business online, and I'll build the fix that solves it.
             </p>
-
-            <div
-              className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in"
-              style={{ animationDelay: "0.6s" }}
+            <div className="flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+              <a href={links.email} className={primaryButton}>
+                Start a project <ArrowRight className="h-5 w-5" />
+              </a>
+              <a href={links.whatsapp} {...external} className={outlineButton}>
+                <WhatsAppDot /> WhatsApp me (Chennai)
+              </a>
+            </div>
+            <a
+              href={links.resume}
+              {...external}
+              className="mt-6 inline-flex items-center gap-1 py-2 font-mono text-sm text-lime hover:underline"
             >
-              <Button
-                asChild
-                className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 text-lg rounded-full shadow-lg hover:shadow-xl transition-all"
-              >
-                <a href="/Resume.pdf" target="_blank" rel="noopener noreferrer">
-                  <Download className="mr-2 h-5 w-5" />
-                  View Resume
-                </a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">About Me</h2>
-            <div className="w-20 h-1 bg-green-600 mx-auto rounded-full"></div>
+              view resume <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="mb-8">
-                <img
-                  src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=500&h=400&fit=crop"
-                  alt="Developer workspace"
-                  className="rounded-2xl shadow-2xl w-full"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <div className="flex items-center mb-4">
-                <MapPin className="h-5 w-5 text-green-600 mr-2" />
-                <span className="text-gray-600">Based in India</span>
-                <Calendar className="h-5 w-5 text-green-600 ml-6 mr-2" />
-                <span className="text-gray-600">4+ Years Experience</span>
-              </div>
-
-              <p className="text-lg text-gray-700 leading-relaxed">
-                I'm a passionate React Native developer with over 4 years of
-                experience building high-quality mobile applications. Currently
-                working at <strong className="text-green-600">ABFRL</strong>, I
-                specialize in creating seamless cross-platform mobile
-                experiences that delight users and drive business growth.
-              </p>
-
-              <p className="text-lg text-gray-700 leading-relaxed">
-                My expertise spans the entire mobile development lifecycle, from
-                initial concept and design to deployment and maintenance. I'm
-                particularly skilled in integrating complex APIs, implementing
-                real-time features, and optimizing app performance for scale.
-              </p>
-
-              <div className="grid grid-cols-2 gap-4 mt-8">
-                <div className="text-center p-4 bg-green-50 rounded-xl">
-                  <Smartphone className="h-8 w-8 text-green-600 mx-auto mb-2" />
-                  <div className="font-semibold text-gray-900">Mobile Apps</div>
-                  <div className="text-sm text-gray-600">10+ Projects</div>
-                </div>
-                <div className="text-center p-4 bg-green-50 rounded-xl">
-                  <Code className="h-8 w-8 text-green-600 mx-auto mb-2" />
-                  <div className="font-semibold text-gray-900">Clean Code</div>
-                  <div className="text-sm text-gray-600">Best Practices</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="py-20 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Featured Projects
-            </h2>
-            <div className="w-20 h-1 bg-green-600 mx-auto rounded-full mb-6"></div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Here are some of my recent projects that showcase my skills in
-              React Native development
+          <div className="relative mx-auto h-[430px] w-full max-w-[490px] sm:h-[580px]">
+            <div className="absolute inset-y-0 left-[6%] right-0 rounded-[2rem] border border-line bg-gradient-to-br from-[#1C1C25] to-[#121218]" />
+            <Phone
+              src="/projects/herb-aurora/01.webp"
+              alt="Herb Aurora home screen"
+              className="left-[10%] top-[6%] -rotate-6"
+            />
+            <Phone
+              src="/projects/kolagalam/01.webp"
+              alt="Kolagalam home screen"
+              className="right-[1%] top-[11%] rotate-[7deg]"
+            />
+            <p className="absolute -top-3 right-0 rotate-[8deg] rounded-2xl bg-kanji px-4 py-3 font-display text-sm font-bold text-ink sm:top-5">
+              ⭐ Recent clients
+            </p>
+            <p className="absolute bottom-6 left-0 -rotate-[5deg] rounded-2xl bg-paper px-4 py-3 text-sm font-semibold text-ink sm:bottom-14">
+              📍 Based in Chennai, IST
             </p>
           </div>
+        </section>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project) => (
-              <Card
+        <div
+          aria-hidden="true"
+          className="relative overflow-hidden border-y border-line py-5 font-display text-2xl font-bold text-[#5E5B66] sm:text-[34px] sm:leading-tight"
+        >
+          <div className="marquee flex w-max">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0">
+                {marquee.map((item) => (
+                  <span key={item} className="flex items-center whitespace-nowrap">
+                    <span className="mx-6">{item}</span>
+                    <span className="mx-2 text-lime">✦</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <section id="services" className="shell section">
+          <SectionHeading accent="problem?" note="start from the problem, not the technology">
+            What's the
+          </SectionHeading>
+          <ol className="mt-9 grid gap-6 sm:grid-cols-3">
+            {steps.map((step, index) => (
+              <li key={step.title} className="border-t border-line pt-5">
+                <p className="font-display text-xl font-bold">
+                  <span className="mr-2 text-lime">{index + 1}.</span>
+                  {step.title}
+                </p>
+                <p className="mt-1.5 text-muted-foreground">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <ServiceTree />
+        </section>
+
+        <section id="work" className="shell section">
+          <SectionHeading accent="clients" note="real problems, real stores, real screens">
+            Recent
+          </SectionHeading>
+          <div className="mt-9 grid gap-[18px]">
+            {clientProjects.map((project, index) => (
+              <ClientCard
                 key={project.id}
-                className="group hover:shadow-2xl transition-all duration-300 border-0 bg-white hover:-translate-y-2"
-              >
-                <div className="relative overflow-hidden rounded-t-lg">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold text-gray-900 group-hover:text-green-600 transition-colors">
-                    {project.title}
-                  </CardTitle>
-                  <CardDescription className="text-gray-600 leading-relaxed">
-                    {project.description}
-                  </CardDescription>
-                </CardHeader>
-
-                <CardContent>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map((tech) => (
-                      <Badge
-                        key={tech}
-                        variant="secondary"
-                        className="bg-green-100 text-green-800 hover:bg-green-200"
-                      >
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                project={project}
+                flip={index % 2 === 1}
+                onOpen={() => setActiveProject(project)}
+              />
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Technical Skills
-            </h2>
-            <div className="w-20 h-1 bg-green-600 mx-auto rounded-full mb-6"></div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Technologies and tools I use to bring ideas to life
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {skills.map((skill) => (
-              <div
-                key={skill.name}
-                className="group p-6 bg-gray-50 rounded-xl hover:bg-green-50 hover:shadow-lg transition-all duration-300 text-center hover:-translate-y-1"
-              >
-                <div className="text-3xl mb-3 group-hover:scale-110 transition-transform duration-300">
-                  {skill.icon}
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-1">
-                  {skill.name}
-                </h3>
-                <p className="text-sm text-gray-600">{skill.category}</p>
-              </div>
+          <h3 className="mt-16 font-display text-2xl font-bold">From my full-time jobs</h3>
+          <p className="mt-2 text-muted-foreground">
+            Products I've built as a full-time engineer.
+          </p>
+          <div className="mt-6 grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
+            {officeProjects.map((project) => (
+              <OfficeCard
+                key={project.id}
+                project={project}
+                onOpen={() => setActiveProject(project)}
+              />
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Contact Section */}
-      <section
-        id="contact"
-        className="py-20 bg-gradient-to-br from-green-600 to-green-800 text-white"
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Let's Work Together</h2>
-            <div className="w-20 h-1 bg-white mx-auto rounded-full mb-6"></div>
-            <p className="text-xl text-green-100 max-w-3xl mx-auto">
-              Ready to bring your mobile app idea to life? Let's discuss your
-              project!
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <a href="mailto:daniesm.work@gmail.com" className="group">
-              <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl text-center hover:bg-white/20 transition-all duration-300 hover:-translate-y-2">
-                <Mail className="h-8 w-8 mx-auto mb-4 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="font-semibold mb-2">Email</h3>
-                <p className="text-green-100">daniesm.work@gmail.com</p>
-              </div>
-            </a>
-
-            <a href="https://github.com/Danies24" className="group">
-              <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl text-center hover:bg-white/20 transition-all duration-300 hover:-translate-y-2">
-                <Github className="h-8 w-8 mx-auto mb-4 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="font-semibold mb-2">GitHub</h3>
-                <p className="text-green-100">@Danies24</p>
-              </div>
-            </a>
-
-            <a href="https://www.linkedin.com/in/danies-sdm/" className="group">
-              <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl text-center hover:bg-white/20 transition-all duration-300 hover:-translate-y-2">
-                <Linkedin className="h-8 w-8 mx-auto mb-4 group-hover:scale-110 transition-transform duration-300" />
-                <h3 className="font-semibold mb-2">LinkedIn</h3>
-                <p className="text-green-100">@danies-sdm</p>
-              </div>
-            </a>
-
-            <a href="https://wa.me/8248365737" className="group">
-              <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl text-center hover:bg-white/20 transition-all duration-300 hover:-translate-y-2">
-                <div className="h-8 w-8 mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 text-2xl">
-                  💬
-                </div>
-                <h3 className="font-semibold mb-2">WhatsApp</h3>
-                <p className="text-green-100">Chat Now</p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="mb-4 md:mb-0">
-              <div className="text-2xl font-bold text-green-400 mb-2">
-                Danies SDM
-              </div>
-              <p className="text-gray-400">
-                React Native Developer | Full Stack Mobile Engineer
+        <section id="about" className="shell section">
+          <SectionHeading accent="me" note="based in Chennai, working worldwide">
+            About
+          </SectionHeading>
+          <div className="mt-9 grid gap-[18px] lg:grid-cols-4">
+            <div
+              className={cn(
+                cardBase,
+                "reveal kolam space-y-5 p-7 pb-36 text-lg leading-relaxed text-[#C9C5CE] sm:p-9 sm:pb-36 lg:col-span-3 lg:row-span-2",
+              )}
+            >
+              <p>
+                I'm a mobile engineer with 4+ years of experience building iOS and Android apps
+                used by 1M+ users. I'm currently a Sr. Software Engineer at{" "}
+                <strong className="text-lime">Tech Mahindra</strong>, leading delivery of an NFC
+                sensor app, after four years building the ABFRL Super App and brand apps.
+              </p>
+              <p>
+                My expertise spans the entire mobile development lifecycle, from initial concept
+                and design to deployment and maintenance. I'm particularly skilled in integrating
+                complex APIs, implementing real-time features, and optimizing app performance for
+                scale.
               </p>
             </div>
-
-            <div className="flex space-x-6">
-              <a
-                href="https://github.com/Danies24"
-                className="text-gray-400 hover:text-green-400 transition-colors"
-              >
-                <Github className="h-6 w-6" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/danies-sdm/"
-                className="text-gray-400 hover:text-green-400 transition-colors"
-              >
-                <Linkedin className="h-6 w-6" />
-              </a>
-              <a
-                href="mailto:daniesm.work@gmail.com"
-                className="text-gray-400 hover:text-green-400 transition-colors"
-              >
-                <Mail className="h-6 w-6" />
-              </a>
+            <div className="contents">
+              <div className={cn(cardBase, "reveal p-7")}>
+                <p className="font-display text-5xl font-bold tracking-tight text-lime">4+</p>
+                <p className="mt-2 text-muted-foreground">years of experience</p>
+              </div>
+              <div className={cn(cardBase, "reveal p-7")}>
+                <p className="font-display text-5xl font-bold tracking-tight text-marigold">10+</p>
+                <p className="mt-2 text-muted-foreground">mobile app projects</p>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center">
-            <p className="text-gray-400">
-              © 2025 Danies SDM. All rights reserved. Built with React ,Vite &
-              Tailwind CSS.
-            </p>
+        <section id="skills" className="shell section">
+          <SectionHeading accent="with" note="the tools behind the apps">
+            What I build
+          </SectionHeading>
+          <dl className="mt-9 border-t border-line">
+            {Object.entries(skills).map(([category, names]) => (
+              <div
+                key={category}
+                className="grid gap-4 border-b border-line py-6 md:grid-cols-[260px_1fr]"
+              >
+                <dt className="font-display text-xl font-bold">{category}</dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-2">
+                    {names.map((name) => (
+                      <Tag key={name}>{name}</Tag>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="contact" className="shell section">
+          <div className="reveal rounded-[28px] border border-line bg-[#121218] p-7 sm:p-10">
+            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+              <h2 className="font-display text-[clamp(2.25rem,4vw,2.75rem)] font-bold leading-tight tracking-[-0.025em]">
+                Tell me the problem. <span className="text-lime">Let's solve it.</span>
+              </h2>
+              <div className="flex flex-col gap-3.5 sm:flex-row">
+                <a href={links.email} className={primaryButton}>
+                  Start a project
+                </a>
+                <a href={links.whatsapp} {...external} className={outlineButton}>
+                  <WhatsAppDot /> WhatsApp
+                </a>
+              </div>
+            </div>
+            <ul className="mt-9 flex flex-col gap-x-8 gap-y-1 border-t border-line pt-6 font-mono text-sm text-muted-foreground sm:flex-row sm:flex-wrap">
+              <li>
+                <a href={links.email} className="inline-flex items-center gap-2 py-2 hover:text-lime">
+                  <Mail className="h-4 w-4" /> daniesm.work@gmail.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href={links.github}
+                  {...external}
+                  className="inline-flex items-center gap-2 py-2 hover:text-lime"
+                >
+                  <Github className="h-4 w-4" /> Danies24
+                </a>
+              </li>
+              <li>
+                <a
+                  href={links.linkedin}
+                  {...external}
+                  className="inline-flex items-center gap-2 py-2 hover:text-lime"
+                >
+                  <Linkedin className="h-4 w-4" /> danies-sdm
+                </a>
+              </li>
+            </ul>
           </div>
-        </div>
+        </section>
+      </main>
+
+      <footer className="shell pb-28 pt-12 text-sm text-muted-foreground lg:pb-12">
+        © {new Date().getFullYear()} Danies SDM. Built with React, Vite & Tailwind CSS.
       </footer>
+
+      <a
+        href={links.whatsapp}
+        {...external}
+        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-ink shadow-[0_12px_32px_rgba(0,0,0,.5)] lg:hidden"
+      >
+        WhatsApp me
+      </a>
+
+      <Dialog
+        open={activeProject !== null}
+        onOpenChange={(open) => !open && setActiveProject(null)}
+      >
+        <DialogContent className="w-[calc(100%-2rem)] max-w-5xl rounded-card border-line bg-surface text-paper sm:rounded-card">
+          <DialogHeader>
+            <DialogTitle className="font-display text-2xl">{activeProject?.title}</DialogTitle>
+            <DialogDescription>Scroll sideways to see each screen.</DialogDescription>
+          </DialogHeader>
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label={`${activeProject?.title ?? "Project"} screens`}
+            className="flex min-w-0 snap-x gap-4 overflow-x-auto pb-4"
+          >
+            {activeProject?.screens.map((screen) => (
+              <figure key={screen.src} className="shrink-0 snap-start">
+                <img
+                  src={screen.src}
+                  alt={`${activeProject.title}: ${screen.label}`}
+                  className="h-[60vh] w-auto rounded-xl border border-line"
+                />
+                <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
+                  {screen.label}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
