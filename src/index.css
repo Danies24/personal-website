@@ -46,8 +46,16 @@
     scroll-padding-top: 5.5rem;
   }
 
+  /* Laptops get a smaller, centred page with space on both sides. Sizes are in rem, so the
+     whole layout follows this one value; from about 1680px wide it is back to full size. */
+  @media (min-width: 1024px) and (pointer: fine) {
+    html {
+      font-size: clamp(75%, 0.95vw, 100%);
+    }
+  }
+
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background font-sans text-base text-foreground antialiased;
   }
 
   :focus-visible {
@@ -58,7 +66,7 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1376px] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[86rem] px-5 sm:px-8;
   }
 
   .section {
@@ -66,8 +74,8 @@
   }
 
   .page-glow {
-    background-image: radial-gradient(600px 400px at 85% 480px, rgb(198 255 61 / 0.1), transparent 70%),
-      radial-gradient(500px 400px at 5% 1100px, rgb(255 159 28 / 0.07), transparent 70%);
+    background-image: radial-gradient(37.5rem 25rem at 85% 30rem, rgb(198 255 61 / 0.1), transparent 70%),
+      radial-gradient(31.25rem 25rem at 5% 69rem, rgb(255 159 28 / 0.07), transparent 70%);
   }
 
   /* Pulli kolam: a dot grid with looping lines, kept faint in the card corner. */

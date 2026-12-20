@@ -64,7 +64,7 @@ const SectionHeading = ({
 const Phone = ({ src, alt, className }: { src: string; alt: string; className: string }) => (
   <div
     className={cn(
-      "absolute aspect-[9/18.5] w-[52%] max-w-[260px] overflow-hidden rounded-[2rem] border-[7px] border-[#2A2A33] bg-ink shadow-[0_40px_80px_rgba(0,0,0,.6)] sm:rounded-[2.5rem]",
+      "absolute aspect-[9/18.5] w-[52%] max-w-[16.25rem] overflow-hidden rounded-[2rem] border-[7px] border-[#2A2A33] bg-ink shadow-[0_40px_80px_rgba(0,0,0,.6)] sm:rounded-[2.5rem]",
       className,
     )}
   >
@@ -120,7 +120,7 @@ const ClientCard = ({
     </div>
     <div className="flex flex-col p-6 sm:p-9">
       <p className="font-mono text-xs text-lime">recent client</p>
-      <h3 className="mt-2 font-display text-3xl font-bold sm:text-[40px] sm:leading-tight">
+      <h3 className="mt-2 font-display text-3xl font-bold sm:text-[2.5rem] sm:leading-tight">
         {project.title}
       </h3>
       <p className="mt-4 text-lg font-medium leading-snug">{project.problem}</p>
@@ -145,7 +145,7 @@ const OfficeCard = ({ project, onOpen }: { project: Project; onOpen: () => void 
     />
     <div className="flex flex-1 flex-col p-6">
       <h4 className="font-display text-xl font-bold">{project.title}</h4>
-      <p className="mb-6 mt-2 text-[15px] leading-relaxed text-muted-foreground">
+      <p className="mb-6 mt-2 text-[length:max(0.9375rem,13px)] leading-relaxed text-muted-foreground">
         {project.description}
       </p>
       <ProjectActions project={project} onOpen={onOpen} />
@@ -159,16 +159,16 @@ const ServiceTree = () => (
       What do you need solved?
     </p>
     <div aria-hidden="true" className="mx-auto h-8 w-0.5 bg-[#3A3A45]" />
-    <ul className="tree-branches grid gap-[18px] lg:grid-cols-3 lg:gap-6">
+    <ul className="tree-branches grid gap-[1.125rem] lg:grid-cols-3 lg:gap-6">
       {services.map((service) => (
         <li key={service.name} className="relative flex lg:pt-8">
           <div className={cn(cardBase, "flex flex-1 flex-col overflow-hidden")}>
             <div className={cn("px-6 py-5 text-ink", serviceTones[service.tone])}>
-              <h3 className="font-display text-[26px] font-bold leading-tight">{service.name}</h3>
+              <h3 className="font-display text-[1.625rem] font-bold leading-tight">{service.name}</h3>
               <p className="mt-1">{service.summary}</p>
             </div>
             <div className="flex flex-1 flex-col p-6">
-              <p className="font-display text-[34px] font-bold leading-tight">
+              <p className="font-display text-[2.125rem] font-bold leading-tight">
                 {service.inr}
               </p>
               <p className="mb-7 mt-1.5 font-mono text-muted-foreground">{service.usd}</p>
@@ -176,7 +176,7 @@ const ServiceTree = () => (
                 href={whatsappAbout(service.ask)}
                 {...external}
                 aria-label={`WhatsApp me for details about ${service.name.toLowerCase()}`}
-                className="mt-auto flex items-center justify-center rounded-full bg-[#25D366] px-5 py-[18px] text-center text-lg font-bold text-ink transition-transform duration-200 hover:-translate-y-0.5"
+                className="mt-auto flex items-center justify-center rounded-full bg-[#25D366] px-5 py-[1.125rem] text-center text-lg font-bold text-ink transition-transform duration-200 hover:-translate-y-0.5"
               >
                 WhatsApp me for details
               </a>
@@ -206,7 +206,7 @@ const Index = () => {
             Danies SDM
           </a>
 
-          <nav aria-label="Main" className="hidden gap-9 text-[15px] text-muted-foreground lg:flex">
+          <nav aria-label="Main" className="hidden gap-9 text-[length:max(0.9375rem,13px)] text-muted-foreground lg:flex">
             {nav.map((item) => (
               <a key={item.href} href={item.href} className="transition-colors hover:text-lime">
                 {item.label}
@@ -294,7 +294,7 @@ const Index = () => {
             </a>
           </div>
 
-          <div className="relative mx-auto h-[430px] w-full max-w-[490px] sm:h-[580px]">
+          <div className="relative mx-auto h-[26.875rem] w-full max-w-[30.625rem] sm:h-[36.25rem]">
             <div className="absolute inset-y-0 left-[6%] right-0 rounded-[2rem] border border-line bg-gradient-to-br from-[#1C1C25] to-[#121218]" />
             <Phone
               src="/projects/herb-aurora/01.webp"
@@ -317,7 +317,7 @@ const Index = () => {
 
         <div
           aria-hidden="true"
-          className="relative overflow-hidden border-y border-line py-5 font-display text-2xl font-bold text-[#5E5B66] sm:text-[34px] sm:leading-tight"
+          className="relative overflow-hidden border-y border-line py-5 font-display text-2xl font-bold text-[#5E5B66] sm:text-[2.125rem] sm:leading-tight"
         >
           <div className="marquee flex w-max">
             {[0, 1].map((copy) => (
@@ -344,7 +344,7 @@ const Index = () => {
           <SectionHeading accent="clients" note="real problems, real stores, real screens">
             Recent
           </SectionHeading>
-          <div className="mt-9 grid gap-[18px]">
+          <div className="mt-9 grid gap-[1.125rem]">
             {clientProjects.map((project, index) => (
               <ClientCard
                 key={project.id}
@@ -359,7 +359,7 @@ const Index = () => {
           <p className="mt-2 text-muted-foreground">
             Products I've built as a full-time engineer.
           </p>
-          <div className="mt-6 grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-[1.125rem] md:grid-cols-2 lg:grid-cols-3">
             {officeProjects.map((project) => (
               <OfficeCard
                 key={project.id}
@@ -374,7 +374,7 @@ const Index = () => {
           <SectionHeading accent="me" note="based in Chennai, working worldwide">
             About
           </SectionHeading>
-          <div className="mt-9 grid gap-[18px] lg:grid-cols-4">
+          <div className="mt-9 grid gap-[1.125rem] lg:grid-cols-4">
             <div
               className={cn(
                 cardBase,
@@ -415,7 +415,7 @@ const Index = () => {
             {Object.entries(skills).map(([category, names]) => (
               <div
                 key={category}
-                className="grid gap-4 border-b border-line py-6 md:grid-cols-[260px_1fr]"
+                className="grid gap-4 border-b border-line py-6 md:grid-cols-[16.25rem_1fr]"
               >
                 <dt className="font-display text-xl font-bold">{category}</dt>
                 <dd>
@@ -431,7 +431,7 @@ const Index = () => {
         </section>
 
         <section id="contact" className="shell section">
-          <div className="reveal rounded-[28px] border border-line bg-[#121218] p-7 sm:p-10">
+          <div className="reveal rounded-[1.75rem] border border-line bg-[#121218] p-7 sm:p-10">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
               <h2 className="font-display text-[clamp(2.25rem,4vw,2.75rem)] font-bold leading-tight tracking-[-0.025em]">
                 Tell me the problem.{" "}

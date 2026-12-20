@@ -18,6 +18,13 @@ export default {
 			}
 		},
 		extend: {
+			// Small text stops shrinking before it gets hard to read (see the html font-size rule).
+			fontSize: {
+				xs: ['max(0.75rem, 11px)', { lineHeight: '1.35' }],
+				sm: ['max(0.875rem, 12px)', { lineHeight: '1.45' }],
+				base: ['max(1rem, 13px)', { lineHeight: '1.5' }],
+				lg: ['max(1.125rem, 14px)', { lineHeight: '1.55' }]
+			},
 			fontFamily: {
 				display: ['"Space Grotesk"', 'sans-serif'],
 				sans: ['Inter', 'sans-serif'],
