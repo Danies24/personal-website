@@ -4,7 +4,7 @@ Last updated: 20 December 2026
 
 ## Stack
 
-React 18, TypeScript, Vite 5, Tailwind CSS 3, Radix/shadcn components and lucide icons.
+React 18, TypeScript, Vite 8, Tailwind CSS 3, Radix/shadcn components and lucide icons.
 Fonts come from Google Fonts in `index.html`.
 
 ## Run it
@@ -61,6 +61,12 @@ are in rem, so the whole page shrinks on laptops and keeps space on both sides. 
 to full size from about 1680 px. Phones and tablets always use the normal size.
 Minimum text sizes are set in `tailwind.config.ts`.
 
+## Security
+
+Follow `docs/SECURITY-CHECKLIST.md` in the Thari Labs repo. Security headers are in
+`vercel.json`. The Content-Security-Policy allows the inline theme script in `index.html`
+by its SHA-256 hash: if that script changes, recalculate the hash or the theme stops loading.
+
 ## Deployment
 
 Vercel deploys every push to `main` to https://danies.vercel.app. The result shows as a
@@ -97,4 +103,4 @@ submit a test order.
 
 ## Known gaps
 
-- `public/herbaurora.jpg` and `public/projects/about.webp` are no longer used.
+- None.
