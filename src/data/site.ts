@@ -8,6 +8,12 @@ export const links = {
   resume: "/Resume.pdf",
 };
 
+/** Photo shown in the About section. */
+export const photo = {
+  src: "/danies-sdm-web-app-developer-chennai.webp",
+  alt: "Danies SDM, web and mobile app developer in Chennai, at his desk",
+};
+
 export const nav = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },

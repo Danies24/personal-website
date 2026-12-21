@@ -12,6 +12,7 @@ import {
   links,
   marquee,
   nav,
+  photo,
   services,
   skills,
   whatsappAbout,
@@ -415,7 +416,7 @@ const Index = () => {
             <div
               className={cn(
                 cardBase,
-                "reveal kolam space-y-5 p-7 pb-36 text-lg leading-relaxed text-soft sm:p-9 sm:pb-36 lg:col-span-3 lg:row-span-2",
+                "reveal kolam space-y-5 p-7 pb-36 text-lg leading-relaxed text-soft sm:p-9 sm:pb-36 lg:col-span-2 lg:row-span-2",
               )}
             >
               <p>
@@ -430,6 +431,18 @@ const Index = () => {
                 complex APIs, implementing real-time features, and optimizing app performance for
                 scale.
               </p>
+            </div>
+            <div className={cn(cardBase, "reveal overflow-hidden lg:row-span-2")}>
+              <FadeImg
+                src={photo.src}
+                alt={photo.alt}
+                width={640}
+                height={793}
+                loading="lazy"
+                decoding="async"
+                wrapperClassName="h-full"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="contents">
               <div className={cn(cardBase, "reveal p-7")}>

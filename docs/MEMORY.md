@@ -5,6 +5,8 @@ list with a date, and correct an entry when a decision changes.
 
 ## Decisions
 
+- **21 Dec 2026: photo in About.** Danies chose his "Media Image" (hoodie, quote posters) for every
+  public site. A separate "Professional Image" exists for formal use only; do not put it on the sites.
 - **21 Dec 2026: light theme.** Danies asked for theme switching. Dark stays the default; the
   header button switches to a warm light theme, revealed as a circle from the click, and the
   choice is remembered. Surface colours are CSS variables in `src/index.css`; use `onbright`
