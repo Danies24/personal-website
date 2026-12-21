@@ -47,6 +47,10 @@ pages and data are checked with `npx eslint src/pages src/data`.
 | `kanji` | `#FF3D8B` | Pink sticker |
 | WhatsApp green | `#25D366` | WhatsApp buttons only |
 
+Light theme: `ink`, `surface`, `line`, `paper` and the helpers `soft`, `edge`, `dim`, `well` are
+CSS variables (dark values in `:root`, light values under `[data-theme="light"]` in
+`src/index.css`). `onbright` and `cream` never change.
+
 Fonts: Space Grotesk for headings, Inter for text, Fraunces italic for accent words,
 JetBrains Mono for small labels and prices, Noto Sans Tamil for Tamil.
 

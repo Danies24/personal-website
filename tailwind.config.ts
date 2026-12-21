@@ -33,10 +33,19 @@ export default {
 				tamil: ['"Noto Sans Tamil"', 'sans-serif']
 			},
 			colors: {
-				ink: '#0B0B0F',
-				surface: '#16161D',
-				line: '#26262F',
-				paper: '#F4F1EA',
+				// Theme-aware surfaces: values live in src/index.css (dark default, light via data-theme).
+				ink: 'rgb(var(--c-ink) / <alpha-value>)',
+				surface: 'rgb(var(--c-surface) / <alpha-value>)',
+				line: 'rgb(var(--c-line) / <alpha-value>)',
+				paper: 'rgb(var(--c-paper) / <alpha-value>)',
+				soft: 'rgb(var(--c-soft) / <alpha-value>)',
+				edge: 'rgb(var(--c-edge) / <alpha-value>)',
+				dim: 'rgb(var(--c-dim) / <alpha-value>)',
+				well: 'rgb(var(--c-well) / <alpha-value>)',
+				well2: 'rgb(var(--c-well2) / <alpha-value>)',
+				// Fixed: text on bright colours, and the cream sticker/branch colour.
+				onbright: '#0B0B0F',
+				cream: '#F4F1EA',
 				lime: '#C6FF3D',
 				marigold: '#FF9F1C',
 				kanji: '#FF3D8B',

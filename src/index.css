@@ -5,6 +5,18 @@
 /* Neon Editorial design tokens (HSL, used by the shadcn components too). */
 @layer base {
   :root {
+    /* Neon surfaces (dark, the default). RGB channels for Tailwind's opacity modifiers. */
+    --c-ink: 11 11 15;
+    --c-surface: 22 22 29;
+    --c-line: 38 38 47;
+    --c-paper: 244 241 234;
+    --c-soft: 201 197 206;
+    --c-edge: 58 58 69;
+    --c-dim: 94 91 102;
+    --c-well: 18 18 24;
+    --c-well2: 28 28 37;
+    --c-tree: #3a3a45;
+
     --background: 240 15% 5%; /* ink */
     --foreground: 42 31% 94%; /* paper */
     --card: 240 14% 10%;
@@ -36,12 +48,60 @@
     --sidebar-ring: 78 100% 62%;
   }
 
+  /* Light theme: warm paper page, ink text; lime and marigold text darken to stay readable. */
+  [data-theme="light"] {
+    --c-ink: 246 243 236;
+    --c-surface: 255 255 255;
+    --c-line: 227 222 211;
+    --c-paper: 20 20 26;
+    --c-soft: 74 71 82;
+    --c-edge: 205 199 187;
+    --c-dim: 168 162 150;
+    --c-well: 239 235 226;
+    --c-well2: 250 248 243;
+    --c-tree: #cdc7bb;
+
+    --background: 42 33% 95%;
+    --foreground: 240 13% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 13% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 13% 9%;
+    --primary-foreground: 240 15% 5%;
+    --secondary: 40 25% 88%;
+    --secondary-foreground: 240 13% 9%;
+    --muted: 40 25% 88%;
+    --muted-foreground: 255 6% 38%;
+    --accent: 40 25% 88%;
+    --accent-foreground: 240 13% 9%;
+    --border: 40 22% 86%;
+    --input: 40 22% 86%;
+    --ring: 85 100% 25%;
+  }
+
+  [data-theme="light"] .text-lime,
+  [data-theme="light"] .hover\:text-lime:hover {
+    color: #4a7a00;
+  }
+  [data-theme="light"] .text-marigold {
+    color: #b85f00;
+  }
+  [data-theme="light"] .page-glow {
+    background-image: radial-gradient(37.5rem 25rem at 85% 30rem, rgb(198 255 61 / 0.25), transparent 70%),
+      radial-gradient(31.25rem 25rem at 5% 69rem, rgb(255 159 28 / 0.12), transparent 70%);
+  }
+
   * {
     @apply border-border;
   }
 
   html {
     color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+  html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
@@ -94,7 +154,7 @@
       content: "";
       position: absolute;
       top: 0;
-      background: #3a3a45;
+      background: var(--c-tree);
     }
 
     .tree-branches > li::before {
@@ -187,6 +247,12 @@
     filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.3s;
 }
+[data-theme="light"] .skeleton {
+  background: #ebe6db;
+}
+[data-theme="light"] .skeleton::after {
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.6) 50%, transparent 80%);
+}
 .fade-img.is-loaded {
   opacity: 1;
   filter: none;
@@ -208,4 +274,24 @@
     transition: none;
     filter: none;
   }
+}
+
+/* Theme switching: the new theme spreads out from the click (ThemeToggle.tsx). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-icon {
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.25s;
+}
+[data-theme="light"] .theme-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+html:not([data-theme="light"]) .theme-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
 }

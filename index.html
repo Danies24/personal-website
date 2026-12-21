@@ -3,6 +3,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      try {
+        var t = localStorage.getItem("ds-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Danies SDM - React Native Developer | Mobile App Development Portfolio</title>
     <meta name="description" content="React Native Developer with 4+ years experience. Specializing in cross-platform mobile apps, Firebase integration, and modern UI/UX design. View my portfolio and projects." />

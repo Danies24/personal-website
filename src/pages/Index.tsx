@@ -20,19 +20,20 @@ import {
 import { cn } from "@/lib/utils";
 import { ElasticRow } from "@/components/motion/ElasticRow";
 import { FadeImg } from "@/components/motion/FadeImg";
+import { ThemeToggle } from "@/components/motion/ThemeToggle";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 const primaryButton =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-lime px-7 py-4 font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-lime px-7 py-4 font-semibold text-onbright transition-transform duration-200 hover:-translate-y-0.5";
 const outlineButton =
-  "inline-flex items-center justify-center gap-2.5 rounded-full border border-[#3A3A45] px-7 py-4 font-semibold text-paper transition-colors duration-200 hover:border-lime hover:text-lime";
+  "inline-flex items-center justify-center gap-2.5 rounded-full border border-edge px-7 py-4 font-semibold text-paper transition-colors duration-200 hover:border-lime hover:text-lime";
 const cardBase = "rounded-card border border-line bg-surface";
 
 const serviceTones: Record<Service["tone"], string> = {
   lime: "bg-lime",
   marigold: "bg-marigold",
-  paper: "bg-paper",
+  paper: "bg-cream",
 };
 
 const WhatsAppDot = () => (
@@ -40,7 +41,7 @@ const WhatsAppDot = () => (
 );
 
 const Tag = ({ children }: { children: ReactNode }) => (
-  <li className="rounded-full border border-[#33333D] px-3 py-1.5 font-mono text-xs text-[#C9C5CE]">
+  <li className="rounded-full border border-edge px-3 py-1.5 font-mono text-xs text-soft">
     {children}
   </li>
 );
@@ -185,12 +186,12 @@ const ServiceTree = () => (
     <p className="mx-auto w-fit rounded-2xl border border-lime bg-ink px-6 py-4 text-center font-display text-xl font-bold sm:text-2xl">
       What do you need solved?
     </p>
-    <div aria-hidden="true" className="mx-auto h-8 w-0.5 bg-[#3A3A45]" />
+    <div aria-hidden="true" className="mx-auto h-8 w-0.5 bg-edge" />
     <ul className="tree-branches grid gap-[1.125rem] lg:grid-cols-3 lg:gap-6">
       {services.map((service) => (
         <li key={service.name} className="relative flex lg:pt-8">
           <div className={cn(cardBase, "flex flex-1 flex-col overflow-hidden")}>
-            <div className={cn("px-6 py-5 text-ink", serviceTones[service.tone])}>
+            <div className={cn("px-6 py-5 text-onbright", serviceTones[service.tone])}>
               <h3 className="font-display text-[1.625rem] font-bold leading-tight">{service.name}</h3>
               <p className="mt-1">{service.summary}</p>
             </div>
@@ -209,7 +210,7 @@ const ServiceTree = () => (
                 href={whatsappAbout(service.ask)}
                 {...external}
                 aria-label={`WhatsApp me for details about ${service.name.toLowerCase()}`}
-                className="mt-auto flex items-center justify-center rounded-full bg-[#25D366] px-5 py-[1.125rem] text-center text-lg font-bold text-ink transition-transform duration-200 hover:-translate-y-0.5"
+                className="mt-auto flex items-center justify-center rounded-full bg-[#25D366] px-5 py-[1.125rem] text-center text-lg font-bold text-onbright transition-transform duration-200 hover:-translate-y-0.5"
               >
                 WhatsApp me for details
               </a>
@@ -233,7 +234,7 @@ const Index = () => {
       <header className="sticky top-0 z-40 border-b border-transparent bg-ink/85 backdrop-blur-md">
         <div className="shell flex items-center justify-between py-5">
           <a href="#home" className="flex items-center gap-3 font-display text-lg font-bold">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-lime text-2xl text-ink">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-lime text-2xl text-onbright">
               D
             </span>
             Danies SDM
@@ -247,24 +248,27 @@ const Index = () => {
             ))}
           </nav>
 
-          <a
-            href="#contact"
-            className="hidden items-center gap-3 rounded-full border border-line px-5 py-2.5 text-sm transition-colors hover:border-lime lg:flex"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#3DFF8A] shadow-[0_0_0_5px_rgba(61,255,138,.18)]" />
-            Available for work
-          </a>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <a
+              href="#contact"
+              className="hidden items-center gap-3 rounded-full border border-line px-5 py-2.5 text-sm transition-colors hover:border-lime lg:flex"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#3DFF8A] shadow-[0_0_0_5px_rgba(61,255,138,.18)]" />
+              Available for work
+            </a>
 
-          <button
-            type="button"
-            className="grid h-11 w-11 place-items-center rounded-xl border border-line lg:hidden"
+            <button
+              type="button"
+              className="grid h-11 w-11 place-items-center rounded-xl border border-line lg:hidden"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         {isMenuOpen && (
@@ -306,7 +310,7 @@ const Index = () => {
               <br />
               <span className="text-lime">use.</span>
             </h1>
-            <p className="mb-9 mt-8 max-w-xl text-lg leading-relaxed text-[#C9C5CE] sm:text-xl">
+            <p className="mb-9 mt-8 max-w-xl text-lg leading-relaxed text-soft sm:text-xl">
               I'm Danies, an app and web developer from Chennai. Tell me the problem, from one bug
               to a whole new business online, and I'll build the fix that solves it.
             </p>
@@ -328,7 +332,7 @@ const Index = () => {
           </div>
 
           <div className="relative mx-auto h-[26.875rem] w-full max-w-[30.625rem] sm:h-[36.25rem]">
-            <div className="absolute inset-y-0 left-[6%] right-0 rounded-[2rem] border border-line bg-gradient-to-br from-[#1C1C25] to-[#121218]" />
+            <div className="absolute inset-y-0 left-[6%] right-0 rounded-[2rem] border border-line bg-gradient-to-br from-well2 to-well" />
             <Phone
               src="/projects/herb-aurora/01.webp"
               alt="Herb Aurora home screen"
@@ -339,10 +343,10 @@ const Index = () => {
               alt="Kolagalam home screen"
               className="right-[1%] top-[11%] rotate-[7deg]"
             />
-            <p className="absolute -top-3 right-0 rotate-[8deg] rounded-2xl bg-kanji px-4 py-3 font-display text-sm font-bold text-ink sm:top-5">
+            <p className="absolute -top-3 right-0 rotate-[8deg] rounded-2xl bg-kanji px-4 py-3 font-display text-sm font-bold text-onbright sm:top-5">
               ⭐ Recent clients
             </p>
-            <p className="absolute bottom-6 left-0 -rotate-[5deg] rounded-2xl bg-paper px-4 py-3 text-sm font-semibold text-ink sm:bottom-14">
+            <p className="absolute bottom-6 left-0 -rotate-[5deg] rounded-2xl bg-cream px-4 py-3 text-sm font-semibold text-onbright sm:bottom-14">
               📍 Based in Chennai, IST
             </p>
           </div>
@@ -350,7 +354,7 @@ const Index = () => {
 
         <div
           aria-hidden="true"
-          className="relative overflow-hidden border-y border-line py-5 font-display text-2xl font-bold text-[#5E5B66] sm:text-[2.125rem] sm:leading-tight"
+          className="relative overflow-hidden border-y border-line py-5 font-display text-2xl font-bold text-dim sm:text-[2.125rem] sm:leading-tight"
         >
           <div className="marquee flex w-max">
             {[0, 1].map((copy) => (
@@ -411,7 +415,7 @@ const Index = () => {
             <div
               className={cn(
                 cardBase,
-                "reveal kolam space-y-5 p-7 pb-36 text-lg leading-relaxed text-[#C9C5CE] sm:p-9 sm:pb-36 lg:col-span-3 lg:row-span-2",
+                "reveal kolam space-y-5 p-7 pb-36 text-lg leading-relaxed text-soft sm:p-9 sm:pb-36 lg:col-span-3 lg:row-span-2",
               )}
             >
               <p>
@@ -464,7 +468,7 @@ const Index = () => {
         </section>
 
         <section id="contact" className="shell section">
-          <div className="reveal rounded-[1.75rem] border border-line bg-[#121218] p-7 sm:p-10">
+          <div className="reveal rounded-[1.75rem] border border-line bg-well p-7 sm:p-10">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
               <h2 className="font-display text-[clamp(2.25rem,4vw,2.75rem)] font-bold leading-tight tracking-[-0.025em]">
                 Tell me the problem.{" "}

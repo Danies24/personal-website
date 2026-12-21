@@ -5,6 +5,10 @@ list with a date, and correct an entry when a decision changes.
 
 ## Decisions
 
+- **21 Dec 2026: light theme.** Danies asked for theme switching. Dark stays the default; the
+  header button switches to a warm light theme, revealed as a circle from the click, and the
+  choice is remembered. Surface colours are CSS variables in `src/index.css`; use `onbright`
+  for text on lime/marigold/WhatsApp and `cream` for the fixed cream sticker.
 - **21 Dec 2026: motion set 2.** Images fade in from a shimmering skeleton, and the pop-up
   gallery has an elastic end. The full list of 11 interactions, and which site uses which,
   is in `docs/MOTION-GUIDE.md` in the Thari Labs repo.
