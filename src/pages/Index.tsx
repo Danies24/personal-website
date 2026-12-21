@@ -72,16 +72,43 @@ const Phone = ({ src, alt, className }: { src: string; alt: string; className: s
   </div>
 );
 
+const CoverButton = ({
+  project,
+  onOpen,
+  className,
+}: {
+  project: Project;
+  onOpen: () => void;
+  className: string;
+}) => (
+  <button
+    type="button"
+    onClick={onOpen}
+    aria-label={`Open ${project.title} screens`}
+    className="relative block h-full w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+  >
+    <img
+      src={project.image}
+      alt={`${project.title} app screens`}
+      loading="lazy"
+      className={cn(
+        "w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]",
+        className,
+      )}
+    />
+    <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-ink/80 px-4 py-2 font-mono text-xs text-paper opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+      {`Tap to see ${project.screens.length} screens`}
+    </span>
+  </button>
+);
+
 const ProjectActions = ({ project, onOpen }: { project: Project; onOpen: () => void }) => (
   <div className="mt-auto flex flex-wrap gap-3">
     <button
       type="button"
       onClick={onOpen}
       aria-label={`View ${project.title} screens`}
-      className={cn(
-        project.kind === "client" ? primaryButton : outlineButton,
-        "px-5 py-3 text-sm",
-      )}
+      className={cn(primaryButton, "px-5 py-3 text-sm")}
     >
       View screens
     </button>
@@ -111,12 +138,7 @@ const ClientCard = ({
     )}
   >
     <div className={cn("overflow-hidden", flip && "lg:order-2")}>
-      <img
-        src={project.image}
-        alt={`${project.title} app screens`}
-        loading="lazy"
-        className="aspect-[8/5] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-      />
+      <CoverButton project={project} onOpen={onOpen} className="aspect-[8/5] h-full" />
     </div>
     <div className="flex flex-col p-6 sm:p-9">
       <p className="font-mono text-xs text-lime">recent client</p>
@@ -136,13 +158,15 @@ const ClientCard = ({
 );
 
 const OfficeCard = ({ project, onOpen }: { project: Project; onOpen: () => void }) => (
-  <article className={cn(cardBase, "reveal flex flex-col overflow-hidden")}>
-    <img
-      src={project.image}
-      alt={`${project.title} app screens`}
-      loading="lazy"
-      className="aspect-[2/1] w-full object-cover object-top opacity-80"
-    />
+  <article
+    className={cn(
+      cardBase,
+      "reveal group flex flex-col overflow-hidden transition-colors duration-300 hover:border-lime/60",
+    )}
+  >
+    <div className="aspect-[2/1] overflow-hidden">
+      <CoverButton project={project} onOpen={onOpen} className="aspect-[2/1] object-top" />
+    </div>
     <div className="flex flex-1 flex-col p-6">
       <h4 className="font-display text-xl font-bold">{project.title}</h4>
       <p className="mb-6 mt-2 text-[length:max(0.9375rem,13px)] leading-relaxed text-muted-foreground">
@@ -168,10 +192,16 @@ const ServiceTree = () => (
               <p className="mt-1">{service.summary}</p>
             </div>
             <div className="flex flex-1 flex-col p-6">
-              <p className="font-display text-[2.125rem] font-bold leading-tight">
-                {service.inr}
+              <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                Starts from
               </p>
-              <p className="mb-7 mt-1.5 font-mono text-muted-foreground">{service.usd}</p>
+              <p className="mt-1 font-display text-[2.75rem] font-bold leading-none">
+                {service.fromInr}{" "}
+                <span className="text-[1.75rem] text-muted-foreground">({service.fromUsd})</span>
+              </p>
+              <p className="mb-7 mt-2.5 font-mono text-sm text-muted-foreground">
+                (up to {service.upToInr} · {service.upToUsd})
+              </p>
               <a
                 href={whatsappAbout(service.ask)}
                 {...external}

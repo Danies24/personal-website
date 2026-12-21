@@ -31,8 +31,12 @@ export const marquee = [
 export interface Service {
   name: string;
   summary: string;
-  inr: string;
-  usd: string;
+  /** Starting price, shown large. */
+  fromInr: string;
+  fromUsd: string;
+  /** Top of the range, shown small. */
+  upToInr: string;
+  upToUsd: string;
   /** Finishes the WhatsApp message "Hi Danies, I need ...". */
   ask: string;
   tone: "lime" | "marigold" | "paper";
@@ -42,24 +46,30 @@ export const services: Service[] = [
   {
     name: "Apps",
     summary: "Android & iOS apps",
-    inr: "₹35k – ₹2 lakh",
-    usd: "$450 – $2,500",
+    fromInr: "₹35K",
+    fromUsd: "$450",
+    upToInr: "₹2L",
+    upToUsd: "$2,500",
     ask: "an app",
     tone: "lime",
   },
   {
     name: "Websites",
     summary: "Business sites & online stores",
-    inr: "₹15k – ₹80k",
-    usd: "$200 – $1,000",
+    fromInr: "₹15K",
+    fromUsd: "$200",
+    upToInr: "₹80K",
+    upToUsd: "$1,000",
     ask: "a website",
     tone: "marigold",
   },
   {
     name: "Quick help",
     summary: "Bug fixes, UI → code & small features",
-    inr: "₹1.5k – ₹12k",
-    usd: "$25 – $150",
+    fromInr: "₹1.5K",
+    fromUsd: "$25",
+    upToInr: "₹12K",
+    upToUsd: "$150",
     ask: "quick help with something",
     tone: "paper",
   },

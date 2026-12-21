@@ -5,6 +5,10 @@ list with a date, and correct an entry when a decision changes.
 
 ## Decisions
 
+- **21 Dec 2026: "Starts from" prices.** Danies asked for only the starting price in large
+  text, for example "₹35K ($450)", with "up to ₹2L" small underneath.
+- **21 Dec 2026: full-time job cards open galleries like client cards.** The cover image is
+  clickable and "View screens" uses the same lime button.
 - **20 Dec 2026: calm, centred desktop layout.** Danies preferred how the page looked at
   75% browser zoom: content in the centre and empty space on both sides. The page now looks
   like that at 100% on laptops.
