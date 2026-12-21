@@ -18,6 +18,8 @@ import {
   type Service,
 } from "@/data/site";
 import { cn } from "@/lib/utils";
+import { ElasticRow } from "@/components/motion/ElasticRow";
+import { FadeImg } from "@/components/motion/FadeImg";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -87,12 +89,13 @@ const CoverButton = ({
     aria-label={`Open ${project.title} screens`}
     className="relative block h-full w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
   >
-    <img
+    <FadeImg
       src={project.image}
       alt={`${project.title} app screens`}
       loading="lazy"
+      wrapperClassName="h-full"
       className={cn(
-        "w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]",
+        "w-full object-cover transition-[transform,opacity,filter] duration-300 group-hover:scale-[1.03]",
         className,
       )}
     />
@@ -543,17 +546,18 @@ const Index = () => {
             <DialogTitle className="font-display text-2xl">{activeProject?.title}</DialogTitle>
             <DialogDescription>Scroll sideways to see each screen.</DialogDescription>
           </DialogHeader>
-          <div
+          <ElasticRow
             tabIndex={0}
             role="region"
             aria-label={`${activeProject?.title ?? "Project"} screens`}
-            className="flex min-w-0 snap-x gap-4 overflow-x-auto pb-4"
+            className="min-w-0 snap-x overflow-x-auto overscroll-x-contain pb-4"
           >
             {activeProject?.screens.map((screen) => (
               <figure key={screen.src} className="shrink-0 snap-start">
-                <img
+                <FadeImg
                   src={screen.src}
                   alt={`${activeProject.title}: ${screen.label}`}
+                  wrapperClassName="inline-block h-[60vh] min-w-[27vh] rounded-xl"
                   className="h-[60vh] w-auto rounded-xl border border-line"
                 />
                 <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
@@ -561,7 +565,7 @@ const Index = () => {
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </ElasticRow>
         </DialogContent>
       </Dialog>
     </div>

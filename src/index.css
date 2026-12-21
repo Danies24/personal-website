@@ -151,6 +151,47 @@
   }
 }
 
+/* Skeleton loading: shimmer, then the image fades and sharpens into place. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #1c1c24;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.06) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: shimmer 1.3s infinite;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.skeleton.is-loaded {
+  background: transparent;
+}
+.skeleton.is-loaded::after {
+  opacity: 0;
+  animation: none;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+.fade-img {
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s;
+}
+.fade-img.is-loaded {
+  opacity: 1;
+  filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -158,7 +199,13 @@
 
   .marquee,
   .reveal,
-  .animate-fade-in {
+  .animate-fade-in,
+  .skeleton::after {
     animation: none;
+  }
+
+  .fade-img {
+    transition: none;
+    filter: none;
   }
 }

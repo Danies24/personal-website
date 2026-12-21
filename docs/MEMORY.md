@@ -5,6 +5,9 @@ list with a date, and correct an entry when a decision changes.
 
 ## Decisions
 
+- **21 Dec 2026: motion set 2.** Images fade in from a shimmering skeleton, and the pop-up
+  gallery has an elastic end. The full list of 11 interactions, and which site uses which,
+  is in `docs/MOTION-GUIDE.md` in the Thari Labs repo.
 - **21 Dec 2026: "Starts from" prices.** Danies asked for only the starting price in large
   text, for example "₹35K ($450)", with "up to ₹2L" small underneath.
 - **21 Dec 2026: full-time job cards open galleries like client cards.** The cover image is
