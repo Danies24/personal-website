@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, Phone as PhoneIcon, X } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Phone as PhoneIcon } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -230,6 +230,13 @@ const Index = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isMenuOpen]);
+
   return (
     <div className="page-glow relative min-h-screen overflow-x-clip bg-ink text-paper">
       <header className="sticky top-0 z-40 border-b border-transparent bg-ink/85 backdrop-blur-md">
@@ -261,35 +268,40 @@ const Index = () => {
 
             <button
               type="button"
-              className="grid h-11 w-11 place-items-center rounded-xl border border-line lg:hidden"
+              className="menu-btn grid h-11 w-11 place-items-center rounded-xl border border-line lg:hidden"
+              data-open={isMenuOpen}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <span className="menu-lines" aria-hidden>
+                <span />
+                <span />
+                <span />
+              </span>
             </button>
           </div>
         </div>
 
-        {isMenuOpen && (
-          <nav
-            id="mobile-menu"
-            aria-label="Mobile"
-            className="shell flex flex-col border-t border-line pb-5 pt-3 lg:hidden"
-          >
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsMenuOpen(false)}
-                className="py-3 font-display text-xl font-bold hover:text-lime"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        )}
+        <div id="mobile-menu" className="menu-panel lg:hidden" data-open={isMenuOpen} {...(isMenuOpen ? {} : { inert: "" })}>
+          <div>
+            <nav aria-label="Mobile" className="shell flex flex-col border-t border-line pb-5 pt-3">
+              {nav.map((item, i) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="menu-item flex items-center justify-between py-3 font-display text-xl font-bold hover:text-lime"
+                  style={{ transitionDelay: isMenuOpen ? `${60 + i * 40}ms` : "0ms" }}
+                >
+                  {item.label}
+                  <ArrowRight className="h-5 w-5 text-lime" aria-hidden />
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
       </header>
 
       <main>
